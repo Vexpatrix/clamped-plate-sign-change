@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this repository, please cite the preprint.
+message: If you use this repository, please cite the manuscript archived on Zenodo.
 title: Sign change of first modes on elliptic and stretched clamped plates
 authors:
 - family-names: Duncan
@@ -9,11 +9,16 @@ repository-code: https://github.com/Vexpatrix/clamped-plate-sign-change
 license: CC-BY-4.0
 keywords:
 - Clamped plate
-- buckling
-- sign change
-- ellipse
-- tension
-- strip spectrum
+- Buckling
+- Sign change
+- Ellipse
+- Tension
+- Strip spectrum
+- Biharmonic operator
+- First eigenfunction
+- Nodal lines
+- Spectral theory
+- Bernstein polynomials
 preferred-citation:
   type: unpublished
   title: Sign change of first modes on elliptic and stretched clamped plates
@@ -21,6 +26,8 @@ preferred-citation:
   - family-names: Duncan
     given-names: Daniel
     orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-03'
   year: 2026
-  url: https://github.com/Vexpatrix/clamped-plate-sign-change
-  notes: Preprint dated 3 December 2026.
+  doi: 10.5281/zenodo.24800351
+  url: https://doi.org/10.5281/zenodo.24800351
+  notes: Preprint deposited on Zenodo.

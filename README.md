@@ -2,9 +2,9 @@
 
 **Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980)
 
-[CC BY 4.0](LICENSE)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24800351.svg)](https://doi.org/10.5281/zenodo.24800351) · [CC BY 4.0](LICENSE)
 
-**Keywords** · Clamped plate, buckling, sign change, ellipse, tension, strip spectrum
+**Keywords** · Clamped plate, Buckling, Sign change, Ellipse, Tension, Strip spectrum, Biharmonic operator, First eigenfunction, Nodal lines, Spectral theory, Bernstein polynomials
 
 [Paper (PDF)](clamped-plate-sign-change.pdf) · [LaTeX source](clamped-plate-sign-change.tex) · [Verification files](anc/README.txt)
 
@@ -67,16 +67,19 @@ The runner uses one numerical thread, executes fourteen checks, and ends with `A
 
 ## Citation
 
-Cite the [3 December 2026 preprint](clamped-plate-sign-change.pdf).
+Cite the [Zenodo version of the manuscript](https://doi.org/10.5281/zenodo.24800351). The manuscript and verification files are covered by [CC BY 4.0](LICENSE).
 
 ~~~bibtex
 @misc{duncan2026clampedplatesignchange,
-  author = {Duncan, Daniel},
-  title  = {Sign change of first modes on elliptic and stretched clamped plates},
-  year   = {2026},
-  month  = dec,
-  note   = {Preprint dated 3 December 2026},
-  url    = {https://github.com/Vexpatrix/clamped-plate-sign-change}
+  author       = {Duncan, Daniel},
+  title        = {{Sign change of first modes on elliptic and stretched clamped plates}},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24800351},
+  url          = {https://doi.org/10.5281/zenodo.24800351},
+  keywords     = {Clamped plate, Buckling, Sign change, Ellipse, Tension, Strip spectrum, Biharmonic operator, First eigenfunction, Nodal lines, Spectral theory, Bernstein polynomials},
+  copyright    = {Creative Commons Attribution 4.0 International}
 }
 ~~~
 
