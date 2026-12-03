@@ -1,0 +1,635 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{brick}{RGB}{155,66,50}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Sign change of first modes on elliptic and stretched clamped plates},
+  pdfauthor={Daniel Duncan}}
+\setlength{\parskip}{0.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathrm{EE}}
+\newcommand{\OddEven}{\mathrm{OE}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+
+\title{\textcolor{accent}{Sign change of first modes\\on elliptic and stretched clamped plates}}
+\author{Daniel Duncan\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The first vibrating mode of a clamped ellipse is simple at every aspect ratio. It is positive up to a unique critical ratio, enclosed in \([3.4709171836579,3.4709171837415]\), and changes sign at every larger ratio. The buckling mode has the same sign dichotomy, with critical ratio in \([2.0466244449267,2.0466244450124]\). At either transition the second normal derivative first vanishes at the two long-axis tips. For a class of domains with interval cross-sections, horizontal stretching forces sign change at every fixed tension or compression and at the first buckling load. The same sign test works over a growing interval of tensile loads. On ellipses it gives sign change at load \(31a^2/100\) for aspect ratios \(a\ge10^4\). The proofs use polynomial residuals near the transitions and clamped test functions on long domains. I also give seven tension comparisons and an exact formula for the change of minimizing frequency on the strip.
+\end{abstract}
+\noindent\textbf{Keywords.} Clamped plate, buckling, sign change, ellipse, tension, strip spectrum.
+
+\section{Introduction}
+
+For a clamped ellipse, a plot of the first eigenfunction is a poor way to find the first sign change. At the long-axis tips the function and its normal derivative already vanish. Dividing out this quadratic zero makes the transition visible and gives a quantity whose sign can be enclosed. For sufficiently long domains a different calculation is possible. One clamped test function detects sign change without resolving the small negative part of the mode.
+
+Sweers \cite[\S3, Conjecture 3.2]{sweers} asked whether the first vibrating mode is positive precisely up to a critical ellipse aspect ratio. His numerical example at ratio eight shows how small the negative part can be. Garabedian \cite{garabedian} proved loss of positivity of the biharmonic Green function on eccentric ellipses. Wieners \cite{wieners} used interval arithmetic to certify nodal lines for the first vibrating and first buckling modes of a clamped square. Grunau \cite[\S4]{grunau} compared the expected ellipse transition to a one-dimensional model in which the boundary quadratic term vanishes.
+
+For a bounded open set \(\Omega\), write
+\[
+ \Gamma_1(\Omega,\tau)=\inf_{0\ne u\in H_0^2(\Omega)}
+   \frac{\|\Delta u\|_2^2+\tau\|\nabla u\|_2^2}{\|u\|_2^2},
+ \qquad
+ \Lambda_1(\Omega)=\inf_{0\ne u\in H_0^2(\Omega)}
+   \frac{\|\Delta u\|_2^2}{\|\nabla u\|_2^2}.
+\]
+Positive \(\tau\) is tension. At \(\tau=-\Lambda_1(\Omega)\), the first standard eigenvalue is zero and its eigenspace is the first buckling eigenspace. With \(\tau<-\Lambda_1(\Omega)\), the first standard eigenvalue is negative.
+
+Let \(E_a=\{(X,Y):X^2/a^2+Y^2<1\}\), with \(a\ge1\). Write \(x=X/a\), \(y=Y\), \(\beta=a^{-2}\), \(q=1-x^2-y^2\), and \(\Delta_\beta=\beta\partial_x^2+\partial_y^2\). Work on the unit disk \(\D\) with area measure divided by \(\pi\). Set \(A=\Delta_\beta^2\) and \(B=-\Delta_\beta\). The vibrating problem is \(Au=\Gamma u\), the buckling problem is \(Au=\Lambda Bu\), and at load \(\tau\) the standard problem is \((A+\tau B)u=\Gamma u\). Write \(\Gamma_1(E_a)=\Gamma_1(E_a,0)\). Orient a simple first mode to be positive at the center whenever that value is nonzero. Set \(w=u/q^2\) by continuous extension to \(\overline\D\). At the boundary \(w\) has the sign of the physical second normal derivative.
+
+\begin{theorem}\label{thm:main}
+The first vibrating eigenvalue is simple for every \(a\ge1\). The first buckling load is simple for \(1\le a\le3\). Each problem has a single critical aspect ratio \(a_*\), with the following enclosures.
+\[
+\begin{array}{@{}lcc@{}}
+ & a_- & a_+\\ \hline
+\text{vibration} & 3.4709171836579 & 3.4709171837415\\
+\text{buckling} & 2.0466244449267 & 2.0466244450124
+\end{array}
+\qquad a_-<a_*<a_+ .
+\]
+For \(1\le a<a_*\) the oriented first eigenfunction satisfies \(w>0\) on the closed disk. At \(a_*\), \(w\) is positive except at \((\pm1,0)\), where it vanishes with a strictly negative derivative in \(a\). For every \(a>a_*\), every nonzero real first eigenfunction takes both signs.
+\end{theorem}
+
+At seven aspect ratios I also compare two first modes at nearby loads.
+
+\begin{proposition}\label{thm:tension}
+The first eigenvalue stays simple throughout each load interval in Table~\ref{tab:tension}. At the lower load the first mode takes both signs. At the upper load it has an orientation with \(w>0\) everywhere on \(\overline\D\).
+\end{proposition}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=24cm,y=0.145cm,font=\small]
+\begin{scope}[xshift=-19.68cm]
+  \node[anchor=south west] at (.82,16.6) {Buckling};
+  \draw[gray!70] (.82,-4.8)--(.82,16.6);
+  \draw[gray!70] (.82,0)--(1.007,0);
+  \foreach \t in {.84,.92,1}{\draw[gray!70] (\t,0)--(\t,-.57);}
+  \node[below] at (.84,-4.8) {\(.84\)};
+  \node[below] at (.92,-4.8) {\(.92\)};
+  \node[below] at (1,-4.8) {\(1\)};
+  \foreach \t in {0,5,10,15} {\node[left] at (.82,\t) {\(\t\)};}
+  \draw[accent,very thick] plot coordinates {
+    (.82,15.2448) (.835,13.7884) (.85,12.3859) (.865,11.0381)
+    (.88,9.7457) (.895,8.5093) (.91,7.3292) (.925,6.2055)
+    (.94,5.1384) (.955,4.1278) (.97,3.1733) (.985,2.2747) (1,1.4313)};
+  \draw[brick,thick,dashed] plot coordinates {
+    (.82,5.2716) (.835,4.0731) (.85,2.9483) (.865,1.8967)
+    (.88,.9178) (.895,.0107) (.91,-.8256) (.925,-1.5924)
+    (.94,-2.2911) (.955,-2.9234) (.97,-3.4910) (.985,-3.9959) (1,-4.4401)};
+  \node[accent] at (.965,5.7) {\(a=2\)};
+  \node[brick] at (.963,-2.05) {\(a=2.25\)};
+\end{scope}
+\begin{scope}[xshift=-13.45cm]
+  \node[anchor=south west] at (.82,16.6) {Vibration};
+  \draw[gray!70] (.82,-4.8)--(.82,16.6);
+  \draw[gray!70] (.82,0)--(1.007,0);
+  \foreach \t in {.84,.92,1}{\draw[gray!70] (\t,0)--(\t,-.57);}
+  \node[below] at (.84,-4.8) {\(.84\)};
+  \node[below] at (.92,-4.8) {\(.92\)};
+  \node[below] at (1,-4.8) {\(1\)};
+  \foreach \t in {0,5,10,15} {\node[left] at (.82,\t) {\(\t\)};}
+  \draw[accent,very thick] plot coordinates {
+    (.82,9.5333) (.835,8.4630) (.85,7.4590) (.865,6.5204)
+    (.88,5.6457) (.895,4.8338) (.91,4.0829) (.925,3.3913)
+    (.94,2.7572) (.955,2.1787) (.97,1.6535) (.985,1.1795) (1,.7544)};
+  \draw[brick,thick,dashed] plot coordinates {
+    (.82,2.9837) (.835,2.4170) (.85,1.9148) (.865,1.4733)
+    (.88,1.0887) (.895,.7570) (.91,.4744) (.925,.2370)
+    (.94,.0408) (.955,-.1177) (.97,-.2424) (.985,-.3367) (1,-.4041)};
+  \node[accent] at (.954,4.65) {\(a=3.25\)};
+  \node[brick] at (.961,-2.05) {\(a=4\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Computed profiles of \(100w(x,0)/w(0,0)\) near the right tip. The dashed profiles have crossed zero before \(x=1\).}
+\label{fig:profiles}
+\end{figure}
+
+\section{A sign test for stretched plates}\label{sec:stretch}
+
+Let \(D\subset\R^{n-1}\) be nonempty, bounded and open, \(n\ge2\). Take real functions \(H,m\) of class \(C^4\) on a neighborhood of \(\overline D\), with \(H>0\) in \(D\) and \(H=0\) on \(\partial D\). For \(a\ge1\), set
+\begin{equation}\label{domain}
+ \Omega_a=\{(X,Y):X/a\in D,\quad |Y-m(X/a)|<\sqrt{H(X/a)}\}.
+\end{equation}
+
+\begin{theorem}\label{stretch}
+For every compact interval \(I\subset\R\), there is \(a_0\) such that for each \(a\ge a_0\) and each \(\tau\in I\), every nonzero real first eigenfunction for \(\Gamma_1(\Omega_a,\tau)\) takes both signs. Every nonzero real first buckling eigenfunction also takes both signs for all sufficiently large \(a\). In addition there are \(\sigma>0\) and \(a_1<\infty\) such that sign change holds for every \(a\ge a_1\) and every \(0\le\tau\le\sigma a^2\).
+\end{theorem}
+
+For a fixed smooth domain, Eichmann and Sch\"atzle \cite[Theorem 1.1]{eichmann} prove positivity for the clamped equation with nonnegative load at sufficiently high tension, with the required tension depending on the load and on the domain. The domain grows in Theorem~\ref{stretch}, and the tensile load can grow with it.
+
+The two infima are attained. Zero extension into a box gives the compact embeddings of \(H_0^2\) into \(L^2\) and \(H^1\). Integration by parts gives \(\|\nabla u\|_2^2\le\|u\|_2\|\Delta u\|_2\), which gives coercivity up to an \(L^2\) term for the form with compression. Poincar\'e's inequality gives \(\Lambda_1>0\).
+
+\begin{lemma}\label{orthogonal}
+Suppose \(u\ne0\) is a real weak solution of \((\Delta^2-\tau\Delta-\lambda)u=0\) in \(H_0^2(\Omega)\). If some real \(\psi\in H^4(\Omega)\cap H_0^2(\Omega)\) satisfies \((\Delta^2-\tau\Delta-\lambda)\psi>0\) almost everywhere, then \(u\) takes both signs.
+\end{lemma}
+\begin{proof}
+Use \(\psi\) as a test in the weak equation and approximate \(u\) by compactly supported smooth functions. Integration by parts yields \(\int_\Omega u(\Delta^2-\tau\Delta-\lambda)\psi=0\). A nonzero function of fixed sign has a nonzero integral against a strictly positive factor.
+\end{proof}
+
+Put \(x=X/a\), \(v=Y-m(x)\), \(q=H(x)-v^2\), and \(F=q^2\). Use \(\psi=\exp(\alpha X_1)F\) for an exponent \(\alpha\) to be chosen. It has bounded derivatives through order four on each fixed domain. To see that it belongs to \(H_0^2\) even if the boundary is irregular, multiply it by a smooth cutoff equal to zero for \(q\le\varepsilon\) and one for \(q\ge2\varepsilon\). The cutoff products have compact support in the domain. Their difference from \(\psi\) is supported on \(0<q\le2\varepsilon\), with derivatives through order two bounded uniformly in \(\varepsilon\) because the prefactor vanishes quadratically in \(q\). The difference tends to zero in \(H^2\), and each product can be mollified inside the domain.
+
+For fixed \(\alpha\), differentiation after dividing by the exponential gives
+\begin{align}\label{fixed}
+ e^{-\alpha X_1}(\Delta^2-\tau\Delta-\lambda)\psi
+ ={}&24-(8\alpha^2-4\tau)q+(\alpha^4-\tau\alpha^2-\lambda)q^2\\
+    &+8(2\alpha^2-\tau)v^2+O(a^{-1}).\notag
+\end{align}
+The leading terms use \(F_{YY}=8v^2-4q\) and \(F_{YYYY}=24\). Each remaining term has at least one horizontal derivative falling on \(F\). The error is uniform for \(\tau\) in a bounded interval.
+
+Choose \(x_0\in D\). There is a ball of fixed positive radius centered at \((ax_0,m(x_0))\) in \(\Omega_a\) for every \(a\ge1\). A translated bump in this ball gives an upper bound \(M\) for \(\Gamma_1(\Omega_a,\tau)\), uniform on compact \(\tau\)-intervals, and an upper bound for \(\Lambda_1(\Omega_a)\). For \(\lambda\le M\), bound the quadratic in \(q\) below by the one with \(\lambda=M\). Its discriminant is
+\[
+ -32\alpha^4+32\tau\alpha^2+16\tau^2+96M.
+\]
+Take \(\alpha\) so large that the discriminant is strictly negative, the leading coefficient is positive and \(2\alpha^2>\tau\), uniformly on the chosen interval. The quadratic then has a common positive lower bound. For \(a\) large enough this dominates the error in \eqref{fixed}. Lemma~\ref{orthogonal} proves the fixed-load assertion. For buckling use \(\lambda=0\) and \(\tau=-\Lambda_1(\Omega_a)\), which belongs to a compact interval by the bump estimate.
+
+\subsection*{A growing tensile load}
+
+Use \(\alpha=ca\), \(\tau=\eta a^2\) and \(U=a^2q\), where \(c>0\) is small. Subscripts \(1\) now denote derivatives at fixed \(Y\) in the unscaled coordinate \(x_1\). The conjugated horizontal differential operator has the correction \(2c\partial_1+a^{-2}\Delta_x\). Squaring the full conjugated Laplacian gives the exact expression
+\begin{align*}
+ e^{-caX_1}(\Delta^2-\tau\Delta-\Gamma_1)\psi
+ ={}&24+4cF_{1YY}
+ +(2c^2-\eta)(8a^2v^2-4U)
+ +(2c^2-\eta)\Delta_x F+4c^2F_{11}\\
+ &+(8c^3-4\eta c)Uq_1
+ +(c^4-\eta c^2-\Gamma_1/a^4)U^2\\
+ &+a^{-2}(2\Delta_x F_{YY}+4c\partial_1\Delta_x F)
+ +a^{-4}\Delta_x^2F.
+\end{align*}
+Fix \(0\le\eta\le c^2/8\). The bump gives \(\Gamma_1\le M_0+M_1\tau\). All derivatives of \(F\) appearing in the formula are bounded in \(\Omega_1\). The term in \(v^2\) is nonnegative. The expression is bounded below by a quadratic in \(U\) with constant term \(24-O(c)-O(a^{-2})\), linear coefficient \(-8c^2(1+c\|q_1\|_\infty)\), and leading coefficient \(7c^4/8-M_0/a^4-M_1c^2/(8a^2)\). For \(c\) small, the limit of the discriminant divided by \(c^4\) as \(a\to\infty\) is close to \(64-96(7/8)=-20\). Hold such a \(c\) fixed and then take \(a\) large. The quadratic has positive leading coefficient and negative discriminant. Lemma~\ref{orthogonal} gives the last assertion of Theorem~\ref{stretch}, with \(\sigma=c^2/8\).
+
+\section{The strip minimum and longitudinal decay}\label{strip}
+
+The infinite strip gives a lower bound for the buckling load of every ellipse. Its transverse equation also describes the minimizing Fourier frequency under compression and the first real decay rate at zero tension. Let \(p=-\tau\) and \(k\) be the modulus of the horizontal Fourier frequency. For \(C=p-2k^2\) the fiber operator is
+\[
+ (\partial_Y^2-k^2)^2+p(\partial_Y^2-k^2)=(\partial_Y^2+C/2)^2-p^2/4 .
+\]
+Let \(B(C)\) be the lowest clamped eigenvalue for the form \(\|\phi''+(C/2)\phi\|_2^2\) on \(H_0^2(-1,1)\). Let \(k_*>0\) and \(q_*\in(\pi/2,\pi)\) solve \(k_*\tanh k_*=1\) and \(q_*\tan q_*=-1\). The constant \(\Lambda_{\rm strip}=k_*^2+q_*^2\) is the strip buckling infimum of Acampora, Cristoforoni, Nitsch and Trombetti \cite[\S2.1]{acampora}.
+
+\begin{proposition}\label{dispersion}
+Put \(C_*=q_*^2-k_*^2\). The Fourier minimum is at \(k=0\) for \(p\le C_*\), and at \(k^2=(p-C_*)/2\) for \(p>C_*\). At \(\tau=0\), the least \(\mu>0\) for which a separated solution \(e^{-zX}\phi(Y)\) of \(\Delta^2u=\mu^4u\) has real \(z>0\) is \(\mu_*=\sqrt{\Lambda_{\rm strip}/2}\). It occurs at \(z=\sqrt{C_*/2}\).
+\end{proposition}
+
+\begin{proof}
+Write \(L=\sqrt{B(C)}>0\); an attained zero would solve a second-order equation with zero Cauchy data. For a mixed hyperbolic and trigonometric basis, write \(\alpha^2=L-C/2\), \(q^2=L+C/2\). The even secular equation is \(q\tan q=-\alpha\tanh\alpha\). The odd equation is \(q\cot q=\alpha\coth\alpha\), which forces \(q>\pi\). The smallest even branch has \(q\in(\pi/2,\pi]\), decreasing in \(\alpha\). Its \(C=q^2-\alpha^2\) ranges from \(\pi^2\) down to \(-\infty\). A higher mixed branch at the same \(C\) has larger \(q\) and hence larger \(L\). Two hyperbolic roots cannot satisfy a secular equation, since both \(t\tanh t\) and \(t\coth t\) are strictly increasing.
+
+For two trigonometric roots \(0\le r<q\), one has \(C=q^2+r^2\) and \(2L=q^2-r^2\). The two roots must share a value of \(t\tan t\) in the even case, or \(t\cot t\) in the odd case, with joint poles allowed. In both cases \(q^2-r^2\ge\pi^2\). Here are the bounds at regular levels. Negative tangent levels lie on distinct intervals \(((j-\frac12)\pi,j\pi)\) and give squared separation at least \(5\pi^2/4\). At a nonnegative level \(\ell\), the derivative of a squared root with respect to \(\ell\) is \(2t^2/(t^2+\ell^2+\ell)\). The larger squared root grows at least as fast, so the separation is bounded below by its value at \(\ell=0\). For cotangent, nonpositive levels give separation at least \(5\pi^2/4\) by the intervals \([(j+\frac12)\pi,(j+1)\pi)\). Levels above one give separation at least \(7\pi^2/4\) by the intervals \((j\pi,(j+\frac12)\pi)\), \(j\ge1\). On \(0<\ell<1\) the derivative is \(-2t^2/(t^2+\ell^2-\ell)\), increasing in \(t^2\), so the separation is again at least its value at zero. Continuity includes level one, where the odd zero-root solution is \(Y\). At joint poles the squared separations are at least \(2\pi^2\). This rules out two trigonometric roots for \(C<\pi^2\) and gives \(B(C)\ge\pi^4/4\) for such roots when \(C\ge\pi^2\). Mixed roots in the latter range also have \(2L=q^2+\alpha^2\ge\pi^2\).
+
+On the first even branch \(B(C)=(\alpha^2+q^2)^2/4\). Differentiate the secular equation with \(q=q(\alpha)\) to obtain
+\[
+ \tfrac12\frac{\dd}{\dd\alpha}(\alpha^2+q^2)=
+ \frac{(\alpha^2+q^2)\tanh\alpha\,(\alpha\tanh\alpha-1)}
+ {q(\tan q+q\sec^2 q)}.
+\]
+The denominator is positive and \(C=q^2-\alpha^2\) decreases strictly with \(\alpha\). The derivative therefore gives strict decrease of \(B(C)\) up to \(C_*\) and strict increase from \(C_*\) to \(\pi^2\). The lower bound \(B(C)\ge\pi^4/4=B(\pi^2)\) for \(C\ge\pi^2\) excludes a second minimum. Minimization over \(C\le p\) gives the asserted Fourier frequencies.
+
+Finally, real decay at zero tension gives \((\partial_Y^2+z^2)^2\phi=\mu^4\phi\), so the minimum of \(B(C)\) over \(C=2z^2>0\) is exactly the least \(\mu^4\) for such a mode. At \(C_*\) one has \(B(C_*)=\Lambda_{\rm strip}^2/4\).
+\end{proof}
+
+Numerically the transition is at \(\tau=-6.3917356213473\ldots\), with first strip energy \(k_*^2q_*^2=11.27054989677\ldots\). The first real decay mode occurs at \(\mu_*=2.1529274605904\ldots\) and \(z=1.7876990268705\ldots\). These are strip quantities. A varying cross-section gives a different nodal-location problem.
+
+\section{Spectral gaps from one-dimensional comparisons}\label{sec:gaps}
+
+Write \(\EE\) for functions even in both coordinates and \(\OddEven\) for functions odd in \(x\) and even in \(y\). The other two sectors are odd in \(y\). Integration by parts gives the energy identity
+\[
+ \int_{\D}(\Delta_\beta u)^2
+ =\int_{\D}\big(\beta^2 u_{xx}^2+2\beta u_{xy}^2+u_{yy}^2\big).
+\]
+On a vertical slice of \(E_a\) the clamped odd beam has first vibrating eigenvalue above \(237.7\). The fourth power of the first positive root of \(\tan k=\tanh k\) gives this bound for half-height one, and smaller slices increase the bound. In buckling the odd one-dimensional quotient is bounded below by the square of the first positive root of \(\tan k=k\), greater than \(2\pi^2\). The mixed derivative term also bounds \(2\pi^2\|u_X\|_2^2\), by Poincar\'e on \(u_X\) in the odd vertical sector. Thus odd-in-\(y\) buckling sectors have load at least \(2\pi^2\). The trial \((1-X^2-Y^2)^2\) on the inscribed disk has vibrating quotient \(320/3\) and buckling quotient \(16\). Extending it by zero excludes both odd-in-\(y\) sectors in either problem. For \(\tau\ge0\) the odd-sector vibrating bound is \(237.7+\tau\pi^2\). For the negative \(\tau\)'s in Table~\ref{tab:tension} the same buckling estimate gives \(237.7(1+\tau/(2\pi^2))\).
+
+\subsection*{The containing rectangle}
+
+Extending by zero from \(E_a\) to \((-a,a)\times(-1,1)\) puts the clamped functions in a larger space with the ends hinged and with clamping at \(Y=\pm1\). The longitudinal frequencies are \(k=(j-\tfrac12)\pi/a\) in \(\EE\) and \(k=j\pi/a\) in \(\OddEven\), \(j=1,2,\ldots\). The first even vertical buckling load at \(k\) is \(k^2+\gamma^2\) where \(\gamma\tan\gamma=-k\tanh k\), \(\gamma\in(\pi/2,\pi)\). The higher vertical loads are greater than \(k^2+9\pi^2/4\). For vibration with tension \(\tau\) the first even vertical mode has
+\begin{equation}\label{eq:hinged}
+ \gamma\tan\gamma=-\alpha\tanh\alpha,\qquad
+ \alpha^2=\gamma^2+\tau+2k^2,\qquad
+ \Gamma=\gamma^2(\gamma^2+\tau+2k^2)+k^2(k^2+\tau).
+\end{equation}
+Here \(\tau+2k^2>-\pi^2\) at every frequency used. The even beam's second energy at zero longitudinal potential exceeds \((3\pi/2)^4\); when \(\tau+2k^2<0\) multiply that bound by \(1+(\tau+2k^2)/\pi^2\), using the first clamped beam buckling load \(\pi^2\). The constant \(k^2(k^2+\tau)\) then shifts all vertical energies. These formulas give lower spectral bounds by counting the frequencies below a test level. For the count one can stop when \(k^2\) exceeds the load in buckling, or \(k^2(k^2+\tau)\) exceeds the test energy and is increasing in vibration.
+
+Some buckling comparisons use one more condition from clamping at the ends. Let \(Q_\rho\) be the hinged form \(\|\Delta u\|_2^2-\rho\|\nabla u\|_2^2\), and let \(\ell(u)=\int_{-1}^1 u_X(a,Y)\,\dd Y\). Suppose \(Q_\rho\) is invertible and let \(h\) be the vector satisfying \(Q_\rho(h,\cdot)=\ell\). If \(\ell(h)<0\), the negative index decreases by one on \(\ker\ell\), because \(\operatorname{span}\{h\}\) is an orthogonal negative line for \(Q_\rho\). This implies the corresponding bound for the clamped subspace.
+
+For frequency \(k\), put \(d=\rho-k^2\), set \(c=\tanh k/k\), and set \(b=\tan(\sqrt d)/\sqrt d\) when \(d>0\) and \(b=\tanh(\sqrt{-d})/\sqrt{-d}\) when \(d<0\). Direct solution of \((\partial_Y^2-k^2)(\partial_Y^2+d)h_k=1\) with the clamped end conditions in \(Y\) gives the contribution to \(a\ell(h)\)
+\begin{equation}\label{eq:trace}
+ \frac{2}{d}\left(\frac{\rho bc}{k^2 c+db}-1\right).
+\end{equation}
+Indeed, the particular solution is \(1/(-k^2d)\). Its two homogeneous corrections are multiples of \(\cosh(kY)/\cosh k\) and \(\cos(\sqrt dY)/\cos(\sqrt d)\), with the latter continued hyperbolically for \(d<0\). Their integrated values are \(2c\) and \(2b\), and their derivatives at \(Y=1\) are \(k^2c\) and \(-db\). This gives \eqref{eq:trace} after multiplying the integral of the solution by \(k^2\). If \(k_0\) is the first omitted frequency, the positive tail of the sum is bounded above by
+\[
+ \frac{2(a/\pi)^2}{(1-\rho/k_0^2)(m-1+\nu)} ,
+\]
+where \(m\) terms are included, \(\nu=1/2\) or \(1\), and \(k_0=(m+\nu)\pi/a\). This follows from the lower form bound \(k^4(1-\rho/k_0^2)\) in each omitted vertical mode and comparison of the sum of \(1/(j+\nu)^2\) with its integral. The tests use \(m=96\). Sign tests at the retained denominators and the vertical comparison certify invertibility wherever this correction is used.
+
+\subsection*{Simplicity on compact ranges}
+
+For sector eigenvalues, domain inclusion bounds a whole aspect interval by its endpoints. An \(\EE\) trial at the left bounds the first eigenvalue above. At the right, it suffices to exclude \(\EE\) eigenvalues of index at least two and all \(\OddEven\) eigenvalues below that upper bound. The rectangle estimates and the residual bound of Section~\ref{sec:residual} give four intervals covering \([1,3]\) for buckling and five covering \([1,17/4]\) for vibration. The breakpoints used are
+\[
+\begin{array}{@{}ll@{}}
+\text{buckling} & 1,\ 3/2,\ 2,\ 5/2,\ 3,\\
+\text{vibration} & 1,\ 29/16,\ 21/8,\ 55/16,\ 123/32,\ 17/4.
+\end{array}
+\]
+The long-ellipse estimate in Appendix~\ref{app:long} gives vibrating simplicity from \(17/4\) onwards.
+
+\section{From a polynomial residual to a sign}\label{sec:residual}
+
+For a clamped polynomial trial \(p\) and a target \(\widehat\lambda\), set
+\[
+ r=\|(\mathcal A-\widehat\lambda\mathcal B)p\|_2,
+\]
+where \((\mathcal A,\mathcal B)=(A,I)\) or \((A+\tau B,I)\) for vibration, and \((A,B)\) for buckling. Let \(\|\cdot\|_{\mathcal B}\) be the mass norm, and set \(n=\|p\|_{\mathcal B}\). Use \(r_*=r\) for vibration and \(r_*=(2/\pi)r\) for buckling. The factor \(2/\pi\) is valid since \(B\ge \pi^2/4\) in Dirichlet form sense by vertical Poincar\'e. Thus in a mass-orthonormal expansion \(p=\sum c_i u_i\) one has
+\begin{equation}\label{eq:resid}
+ \sum_i(\lambda_i-\widehat\lambda)^2c_i^2\le r_*^2.
+\end{equation}
+In the buckling case this follows by applying Bessel's inequality to \(B^{-1/2}(A-\widehat\lambda B)p\) in \(L^2\). The map \(B^{1/2}\) takes the buckling mass space isometrically into \(L^2\).
+
+If \(\widehat\lambda\) is the Rayleigh quotient and \(\rho\le\lambda_2\) with \(\rho>\widehat\lambda\), Temple's bound is
+\[
+ \lambda_1\ge\widehat\lambda-\frac{r_*^2}{n^2(\rho-\widehat\lambda)} .
+\]
+The sum of \((\lambda_i-\lambda_1)(\lambda_i-\rho)c_i^2/n^2\) is nonnegative. Expanding about \(\widehat\lambda\), the linear term sums to zero and the quadratic term is bounded by \(r_*^2/n^2\). A general target \(\widehat\lambda<\rho\) gives, with \(\delta=\rho-\widehat\lambda\) and \(s=(r_*/(n\delta))^2<1/4\),
+\[
+ \sum_{i\ge2}c_i^2\le n^2s,\quad
+ |\lambda_1-\widehat\lambda|\le d_\lambda:=r_* /(n\sqrt{1-s}),
+ \quad \|u-p\|_{\mathcal B}\le n\sqrt{s+s^2}.
+\]
+Here \(u\) is the first eigenfunction with the same mass norm as \(p\) and positive inner product with \(p\). For buckling, the higher terms of the energy error obey \(\sum_{i\ge2}\lambda_i c_i^2\le\rho r_*^2/\delta^2\) by \eqref{eq:resid}. The first term contributes at most \(\lambda_1 n^2s^2\). This gives a bound \(D_e\) on \(\|\Delta_\beta (u-p)\|_2\). Then
+\[
+ \|A(u-p)\|_2
+ \le |\widehat\lambda|D_e+d_\lambda n\sqrt{\lambda_1}+r.
+\]
+For vibration use the spectral bound directly in \(L^2\) to estimate \(\|(A+\tau B)(u-p)\|_2\) by \(|\widehat\lambda|\|u-p\|_2+d_\lambda n+r\). If this bound is \(F_e\), the form identity gives \(\|B(u-p)\|_2\le|\min(0,\tau)|\|u-p\|_2+\sqrt{F_e\|u-p\|_2}\). Hence \(\|A(u-p)\|\le F_e+|\tau|\|B(u-p)\|\).
+
+\begin{lemma}\label{lem:regularity}
+There is an explicit increasing function \(C(a)\), given in Appendix~\ref{app:bound}, such that every smooth clamped \(e\) even in \(y\) satisfies
+\[
+ \|e/q^2\|_\infty\le C(a)\|\Delta_\beta^2 e\|_2.
+\]
+There is also the interior error bound
+\[
+ \|e\|_\infty\le \frac{\sqrt{\pi a}}{2}\,\|e\|_2^{3/4}
+                        \|\Delta_\beta^2 e\|_2^{1/4}.
+\]
+\end{lemma}
+
+For the interior bound, zero extend to the physical plane and apply Fourier inversion and Cauchy--Schwarz with the weight \(|\xi|^4+\alpha^4\). Integrating its reciprocal and minimizing over \(\alpha>0\) gives \(\|e\|_\infty\le\tfrac12\|e\|_{L^2(E_a)}^{1/2}\|\Delta e\|_{L^2(E_a)}^{1/2}\). Integration by parts and conversion to normalized disk measure give the displayed constant. The weighted estimate is used at the boundary, where the interior bound alone loses the sign.
+
+\section{The compact sign ranges and the onset}\label{sec:onset}
+
+Trials have the form \(q^2 P(x,y)\). In the \(\EE\) sector the basis for \(P\) is obtained by slicing at fixed \(x\). Take the monic symmetric Jacobi polynomial of degree \(j\) in \(y/\sqrt{1-x^2}\) with parameter \(4\), multiply by \((1-x^2)^{j/2}\), then use the monic symmetric Jacobi polynomial of degree \(i\) in \(x\) with parameter \(j+9/2\). The product is polynomial and the resulting \(q^2P\)'s are orthogonal in disk mass. Keeping total degree at most \(2N\) for \(P\) gives the trial spaces. For nonnegative integers \(i,j,m\), the disk moment used for assembly is
+\begin{equation}\label{eq:disk-moments}
+ \int_{\D}x^{2i}y^{2j}q^m\,\frac{\dd x\,\dd y}{\pi}
+ = \frac{(2i)!(2j)!\,m!}{4^{i+j}i!j!(i+j+m+1)!}.
+\end{equation}
+For \(\OddEven\), use odd degrees in \(x\) and even degrees in \(y\).
+
+For an interval of \(\beta\)'s, the trial and target are polynomials in \(\beta-\beta_0\), expanded about the midpoint. The coefficients are found by differentiating the finite Galerkin equation and solving the resulting bordered linear systems. The proof uses the exact differential residual of the candidate. In particular, the coefficients above the order of the Galerkin approximation are included in the norm bound. For a polynomial residual \(\sum_j r_j(\beta-\beta_0)^j\) on a panel of radius \(h\), the bound is \(\sum_j\|r_j\|_2h^j\). The target and mass norm squared are enclosed by one-variable Bernstein coefficients. The shifts \(\rho\) are the lower bounds from Section~\ref{sec:gaps}, with the long-ellipse bound from Appendix~\ref{app:long} used when \(a>13/2\) in vibration.
+
+To bound the weighted quotient of a trial over the disk, substitute \(x^2=s,\ y^2=(1-s)t\), \(0\le s,t\le1\), into \(P\). Convert to tensor Bernstein coefficients. The coefficient of \(s^i(1-s)^j t^j\) at indices \(k,l\) in degree \(N\) in each variable is
+\[
+ \frac{\binom{N-i-j}{k-i}}{\binom{N}{k}}\,
+ \frac{\binom l j}{\binom N j}
+\]
+with a zero contribution when \(i>k\), \(j>N-k\) or \(j>l\). Enclose each coefficient over the parameter panel. The positivity test compares them with the weighted error from Lemma~\ref{lem:regularity}. At a negative tip, continuity of \(w\) gives a negative value in the interior. For larger \(a\), the interior bound gives opposite signs at the center and at one point on the major axis.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Problem & Tested range in \(a\) & \(N\) & Parameter order & Panels\\
+\midrule
+Buckling & \([1,a_-]\) &20&9&9\\
+Vibration & \([1,a_-]\) &23&10&11\\
+Buckling & \([a_+,2.8]\) &20&9&6\\
+Vibration & \([a_+,10]\) &22&10&17\\
+\bottomrule
+\end{tabular}
+\caption{Compact interval checks for Theorem~\ref{thm:main}. Each endpoint is included.}
+\label{tab:cover}
+\end{table}
+
+\subsection*{Inside the critical brackets}
+
+On the fixed disk, \(A=\Delta_\beta^2\) has the clamped domain \(H^4\cap H_0^2\) and is invertible by elliptic regularity. Thus \(A^{-1}\mathcal B\) is an analytic compact family on that domain near the bracket. The Riesz projection for its simple first mode gives an analytic local choice of \(u\) in the clamped domain. The trial \(p(\beta)\) is affine in \(\beta\). Normalize \(u\) by \(\|p\|_{\mathcal B}\) and orient it by its positive \(\mathcal B\)-inner product with \(p\). Lemma~\ref{lem:regularity} then controls the differentiated quotient. The code checks that \(w>0\) on \(s\le 7/8\), and that on \(s\ge7/8\),
+\begin{equation}\label{eq:monotone}
+ \partial_\beta w>0,\qquad \partial_s w(s,t)<0 .
+\end{equation}
+The second comparison is made in the coordinates \(s,t\) at fixed \(t\). Its sign implies \(w(s,t)>w(1,0)\) whenever \(7/8\le s<1\). At \(s=1\) all \(t\)'s refer to the same tip on the positive half. Evenness gives the other tip.
+
+For the first comparison, write a dot for \(\partial_\beta\), \(v=\dot p\) and \(\dot{\widehat\lambda}\) for the derivative of the affine target. Differentiate the true equation and subtract the differentiated residual of the trial. The resulting right hand side for \((A-\lambda\mathcal B)(\dot u-v)\) is bounded by the strong norm of the derivative of the trial residual and the sum of
+\[
+ d_\lambda\|\mathcal Bv\|_2,\quad \|\dot A(u-p)\|_2,\quad
+ |\widehat\lambda|\|\dot{\mathcal B}(u-p)\|_2,\quad d_\lambda\|\dot{\mathcal B}u\|_2,\quad
+ |\dot{\widehat\lambda}|\|\mathcal B(u-p)\|_2,\quad
+ |\dot\lambda-\dot{\widehat\lambda}|\|\mathcal B u\|_2 .
+\]
+Since \(\dot A=2\partial_x^2\Delta_\beta\), Appendix~\ref{app:bound} gives \(\|\dot A e\|_2\le2a^2 M_2\|Ae\|_2\). Also \(\|\dot B e\|_2\le a^2\|\Delta_\beta e\|_2\) in buckling, from the energy identity in physical coordinates. Bound \(\dot\lambda\) by differentiating the normalized Rayleigh quotient, which gives \(\dot\lambda=\langle(\dot A-\lambda\dot{\mathcal B})u,u\rangle/n^2\). The certified trial norm is \(n\). The first-mode component of \(\dot u-v\) is bounded from
+\[
+ \langle\mathcal B(\dot u-v),u\rangle
+ = \langle \mathcal Bv,p-u\rangle
+   +\tfrac12\big(\langle\dot{\mathcal B}p,p\rangle-\langle\dot{\mathcal B}u,u\rangle\big).
+\]
+On the complement use \eqref{eq:resid} with target \(\lambda\) and gap \(\rho-\lambda\), followed by Lemma~\ref{lem:regularity}. This proves the parameter derivative estimate. The upper errors are \(4.0\cdot10^{-4}\) for buckling and \(2.5\cdot10^{-3}\) for vibration.
+
+The spatial derivative uses a polynomial property of the exact inverse. For any polynomial \(f\) of degree at most \(D\), \(A^{-1}f\) is \(q^2\) times a polynomial of degree at most \(D\). Indeed \(A\) maps that trial space into the polynomials of degree at most \(D\). The map is injective by the clamped energy identity, and the dimensions agree. Now set \(P_m=(\lambda A^{-1}\mathcal B)^m p\), and \(d_m=P_{m+1}-P_m\). The sequence converges in mass to the first spectral projection of \(p\), a positive multiple of \(u\). Each increment has zero first component. With \(\eta=\lambda/\rho<1\) and \(R_0=r+d_\lambda\|\mathcal Bp\|_2\), the increments obey \(\|Ad_m\|_2\le \eta^m R_0\) for vibration. For buckling, \(\|Ad_0\|_2\le R_0\) and, for \(m\ge1\), \(\|Ad_m\|_2\le (4\lambda/\pi^2)\eta^{m-1}R_0\). This follows by diagonalizing the buckling operator in the mass norm, which diagonalizes the energy norm too, and using \(\|\Delta_\beta d_0\|_2\le(4/\pi^2)\|Ad_0\|_2\).
+
+At fixed \(t\), \(d_m/q^2\) has degree in \(s\) bounded by \(N+2(m+1)\) for vibration and \(N+(m+1)\) for buckling. Markov's polynomial inequality on \([0,1]\) bounds its \(s\)-derivative norm by twice the square of that degree times its uniform norm. The geometric bounds are summable after multiplication by this degree factor. Thus the derivative of the first spectral projection of \(p\) differs from \(\partial_s(p/q^2)\) by at most the resulting sum, with \(C(a)\) from Lemma~\ref{lem:regularity}. The bounds are \(4.8\cdot10^{-11}\) for buckling and \(1.2\cdot10^{-11}\) for vibration. This justifies the second comparison of \eqref{eq:monotone} by Bernstein coefficients of the trial derivative.
+
+At the smaller aspect endpoint the tip value is positive, and at the larger it is negative. Since \(\beta=a^{-2}\), the first comparison of \eqref{eq:monotone} gives exactly one zero at the tip. The spatial comparison gives strict interior positivity at that zero. Beyond it the center stays positive and there are negative interior points arbitrarily close to the tips. This joins the two compact ranges in Table~\ref{tab:cover}.
+
+\section{Closing the unbounded sign ranges}
+
+To close the two unbounded ranges in Theorem~\ref{thm:main}, we use Lemma~\ref{orthogonal} with clamped tests adapted to the ellipse. For vibration take \(\tau=0\) and \(\lambda=\Gamma_1(E_a)\). For buckling take \(\tau=-\Lambda_1(E_a)\) and \(\lambda=0\).
+
+For vibration, \(31.28<\Gamma_1(E_a)\le33.4\) for all \(a\ge10\). The lower bound is the first vertical clamped beam, and the upper bound is the exact quotient of a polynomial trial at ten followed by domain inclusion. Use the test \(\cosh(33X/10)q^2P(x,y)\), where
+\[
+ 10^6P=197169-200051y^2+56441y^4+142039x^2+21849x^2y^2-153511x^4 .
+\]
+After dividing its differential image by \(\cosh(33X/10)\), the expression is affine in \(T=\tanh(33X/10)\) and \(\Gamma_1\). In \(x\ge0\), use \(T=0,1\), both endpoints for \(\Gamma_1\), and \(y^2=(1-x^2)t\). A Bernstein check on \(x,t\in[0,1]\), \(a^{-1}\in[0,1/10]\) gives a positive lower bound at all four corners. It uses 32 boxes altogether.
+
+The buckling sign test on \([2.75,11]\) uses nine polynomial trials \(q^2P\) supplied in the ancillary data. The common lower bound on \(\Lambda_1\) is \(9.270\), from the strip infimum in Section~\ref{strip}. Domain inclusion gives a separate quotient upper bound for each band, obtained using a new trial at its left endpoint. The image \((A-\Lambda B)\psi\) is quadratic in \(\beta\) and affine in \(\Lambda\). At the two load endpoints, convert it to degree two Bernstein form on the rescaled \(\beta\)-interval and to degree 14 Bernstein form on the simplex \(x^2,y^2\ge0,\ x^2+y^2\le1\). For the monomial \(x^{2p}y^{2q}\), the simplex coefficient at \(i,j\) is \(\binom i p\binom j q/[\binom{14}{p+q}\binom{p+q}{p}]\). The nine tests give positive coefficients for the whole bridge. The band endpoints are \(2.75,3,3.35,3.8,4.4,5.2,6.2,7.5,9.1,11\).
+
+For \(a\ge11\), the strip lower bound and a quotient at eleven give \(\Lambda\in[9.270,9.542]\). Write \(b=1-x^2\) and \(W(b)=1-41b^6/50\). Use
+\[
+ H(b,y)=W(b)\left(\frac{y^2-b}{2\Lambda}
+ +\frac{\cos(\sqrt\Lambda\,y)-\cos\sqrt{\Lambda b}}{\Lambda^2\operatorname{sinc}\sqrt{\Lambda b}}\right),
+ \qquad \operatorname{sinc} z=\frac{\sin z}{z}.
+\]
+The two clamped traces vanish. At the tips this follows by analytic extension in \(b\) and differentiation at \(b=y=0\). The vertical action \((\partial_y^4+\Lambda\partial_y^2)H\) is \(W\). The full action is
+\begin{align*}
+ W+\beta\big(4(1-b)\partial_b^2-2\partial_b\big)(2H_{yy}+\Lambda H)
+ +\beta^2\big(16(1-b)^2\partial_b^4-48(1-b)\partial_b^3+12\partial_b^2\big)H.
+\end{align*}
+The interval test uses the three Bernstein coefficients in \(\beta\in[0,1/121]\), and \(b,t\in[0,1]\) with \(y^2=bt\). Taylor bounds on the sine quotient and cosine, with their derivatives through order four, give positivity in 4819 examined boxes. Lemma~\ref{orthogonal} completes both unbounded ranges. Together with Section~\ref{sec:onset} and the simplicity proof, this proves Theorem~\ref{thm:main}.
+
+\section{Seven tension comparisons}
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{r rr}
+\toprule
+Aspect ratio \(a\) & Sign-changing load & Strictly positive load\\
+\midrule
+2.1 & \(-9.8689640\) & \(-9.8689632\)\\
+2.5 & \(-6.4868993\) & \(-6.4868985\)\\
+3 & \(-3.0015850\) & \(-3.0015842\)\\
+4 & \(3.3204796\) & \(3.3204804\)\\
+5 & \(9.9195479\) & \(9.9195487\)\\
+6 & \(17.3040564\) & \(17.3040604\)\\
+8 & \(35.1256200\) & \(35.1256400\)\\
+\bottomrule
+\end{tabular}
+\caption{The sign comparisons of Proposition~\ref{thm:tension}. Strict positivity includes the second normal derivative on the boundary.}
+\label{tab:tension}
+\end{table}
+
+At each tension in Table~\ref{tab:tension}, the rectangle comparison gives a lower bound on \(\Gamma_2^{\EE}\) that exceeds the first \(\EE\) trial quotient. The odd-in-\(y\) sectors are excluded by the bounds in Section~\ref{sec:gaps}. The \(\OddEven\) bound uses Temple's inequality with the hinged second eigenvalue where that gives a gap. For the higher nonnegative loads the following bound supplies the \(\OddEven\) exclusion.
+
+Let \(\gamma\) be the first even eigenvalue of the vertical clamped beam on \((-1,1)\) with tension \(\tau\ge0\), and \(\phi\) its normalized mode. At fixed \(X\) write \(h=\sqrt{1-X^2/a^2}\) and \(U(y)=h^{1/2}u(X,hy)=f(X)\phi(y)+R(y)\) with \(R\perp\phi\). The physical remainder is \(r(X,Y)=h^{-1/2}R(Y/h)\). Split the entire vertical energy as
+\[
+ \int_{-h}^{h} (|u_{YY}|^2+\tau |u_Y|^2)\,\dd Y
+ =h^{-2}(\|U''\|_2^2+\tau\|U'\|_2^2)
+   +(1-h^2)h^{-4}\|U''\|_2^2.
+\]
+In the first form the two components are orthogonal by the beam equation. Its second even eigenvalue is at least \((3\pi/2)^4\) by monotonicity in \(\tau\). Bound the last norm on the whole slice by \(K_0\|U\|_2^2\) with \(K_0=31.285\), below the first zero-tension beam eigenvalue. This gives potential at least \(\gamma h^{-2}+K_0(1-h^2)h^{-4}\) on \(f\) and at least \((3\pi/2)^4\) on \(R\). In particular the first potential is at least \(\gamma+bX^2/a^2\), where \(b=\gamma+K_0\).
+
+On the central interval \(|X|\le\theta a\), the mixed derivative and horizontal tension together give at least \(c\|u_X\|^2\) with \(c=\tau+\pi^2/2\). Differentiation of \(f\) projects this term onto the one-dimensional kinetic energy. Since \(\langle \phi,(\tfrac12+y\partial_y)\phi\rangle=0\), Young's inequality gives \(c(1-\varepsilon)|f'|^2\) minus an error on the remainder of at most
+\[
+ \frac{c(1-\varepsilon)\theta^2\sqrt\gamma}
+      {\varepsilon a^2(1-\theta^2)^2}\,\|r(X,\cdot)\|_2^2.
+\]
+Here \(\|(\tfrac12+y\partial_y)\phi\|_2^2\le\|\phi'\|_2^2\le\sqrt\gamma\). Oddness in \(X\) gives \(f(0)=0\). Apply one-sided Wirtinger up to \(L=\min\{\theta a,(\pi a\sqrt{c(1-\varepsilon)/b}/2)^{1/2}\}\) and use the potential beyond \(L\). The resulting central lower bound on the \(f\)-energy is \(\gamma+\min\{b\theta^2,\pi\sqrt{c(1-\varepsilon)b}/(2a)\}\). The outer slices have energy at least \(\gamma/(1-\theta^2)+K_0\theta^2/(1-\theta^2)^2\) times their mass. Taking the minimum of these bounds and the remainder bound proves the comparison. It also applies at \(\tau=0\) for the compact vibration simplicity test.
+
+Each lower-load spectral bound for a competing mode exceeds the upper-load Rayleigh quotient of the first \(\EE\) trial. Min--max makes all sector eigenvalues nondecreasing in \(\tau\), so the first eigenvalue stays simple through the interval. The residual bounds of Section~\ref{sec:residual} certify a positive center and a negative tip at the lower load. At the upper load, the Bernstein lower bound for the weighted trial exceeds its uniform error, which gives \(w>0\) on the closed disk. This proves Proposition~\ref{thm:tension}.
+
+\section{Tensile loads quadratic in aspect ratio}\label{sec:quadratic}
+
+Theorem~\ref{stretch} gives the quadratic scale. On ellipses both the whole-load-interval test and the test at a specified higher load can be made explicit.
+
+\begin{theorem}\label{ellipse}
+If \(a\ge 10^4\), every nonzero real first eigenfunction of the clamped operator \(\Delta^2-\tau\Delta\) on \(E_a\) takes both signs at \(\tau=31a^2/100\). For each fixed \(a\) the conclusion holds on an open interval containing that load.
+\end{theorem}
+
+Consequently, the infimum of loads beyond which every load admits a first eigenfunction of fixed sign is strictly greater than \(31a^2/100\), with the infimum of the empty set taken as \(+\infty\).
+
+Test the Rayleigh quotient with \(q^2=(1-x^2-y^2)^2\). Its mass in normalized disk area is \(1/5\), and the moments in \eqref{eq:disk-moments} give, for \(b=a^{-2}\),
+\begin{equation}\label{eq:quad-rayleigh}
+ \Gamma_1(E_a,\tau)
+ \le 40(1+2b/3+b^2)+\tfrac{10}{3}(1+b)\tau.
+\end{equation}
+
+\subsection*{Two intervals of scaled loads}
+
+For the full load intervals given below, take the simpler test \(\cosh(caX)(1-X^2/a^2-Y^2)^2\). At \(a\ge3\) its action, divided by the hyperbolic cosine, is bounded below by \(24-B_0U+A_0U^2\), with \(U=a^2(1-X^2/a^2-Y^2)\), where
+\[
+ A_0=c^4-\eta c^2-120a^{-4}-4\eta a^{-2},
+ \qquad
+ B_0=8c^2+16c^3+24c^2a^{-2}-4\eta.
+\]
+Here \(c>0\) and \(0\le\eta\le c^2\). To obtain the bound differentiate the test, use \(0\le (X/a)\tanh(caX)\le1\) on the ellipse, and use \(\Gamma_1\le120+4\tau\) from \eqref{eq:quad-rayleigh}. The terms proportional to \(X^2/a^2\) and \(a^2Y^2\) have coefficients \(48c^2-8\eta\) and \(16c^2-8\eta\), respectively, and can be dropped. Since \(B_0\ge4c^2+16c^3>0\), the discriminant \(B_0^2-96A_0\) is largest over \(a\ge a_0\) at \(a_0\). There it is convex in \(\eta\). For \(a_0=150,\ c=1/12\) the inequalities \(A_0>0,\ B_0^2<96A_0\) hold at both endpoints of \([0,1/500]\) in \(\eta\). For \(a_0=2000,\ c=831/10000\) they hold at both endpoints of \([0,0.00231338]\). This proves sign change throughout both load intervals.
+
+\subsection*{The test at \(31a^2/100\)}
+
+Write \(b=a^{-2}\), \(b_0=10^{-8}\), \(x=X/a\), \(U=a^2(1-x^2-Y^2)\) and \(V=a^2Y^2\). For the load in Theorem~\ref{ellipse} let \(c=11/10\) and \(\sigma=31/100\). Take
+\[
+ \psi(X,Y)=\cosh(caX)\,g(U,V),\qquad g=U^2P(U,V),
+\]
+where Table~\ref{poly} specifies \(P\). The factor \(U^2\) gives both clamped traces. With \(\tau=\sigma a^2\), equation \eqref{eq:quad-rayleigh} gives \(0<\Gamma_1/a^4\le bG\), where \(G=40b_0(1+2b_0/3+b_0^2)+\frac{10}{3}(1+b_0)\sigma\).
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{c rrrrr}
+\toprule
+ & \(V^0\) & \(V^1\) & \(V^2\) & \(V^3\) & \(V^4\)\\
+\midrule
+\(U^0\)& 188496243 & -25071736 & 1550328 & -27453 & 80\\
+\(U^1\)& -18540617 & 2873673 & -84036 & 835 &\\
+\(U^2\)& 1758069 & -124018 & 3229 &&\\
+\(U^3\)& -63797 & 4145 &&&\\
+\(U^4\)& 1710 &&&&\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of \(10^8P(U,V)\). Blank entries are zero.}
+\label{poly}
+\end{table}
+
+Set \(D_x=-2x\partial_U+b\partial_x\), \(J=\partial_V-\partial_U\), and \(L_\pm=(D_x\pm c)^2+2J+4VJ^2\). These operators result by conjugating \(a^{-2}\Delta\) by \(e^{\pm caX}\). For example, \(a^{-1}\partial_X U=-2x\) and \(a^{-1}\partial_Xx=b\). For the vertical derivative, \(U+V=a^2(1-x^2)\) is fixed and \(V=(aY)^2\). If \(g_\#\) is the polynomial with the absolute coefficients of \(g\), then with \(T=\tanh(caX)\),
+\begin{equation}\label{polybnd}
+ \frac{(\Delta^2-\tau\Delta-\Gamma_1)\psi}{a^4\cosh(caX)}
+ \ \ge\ R:=\tfrac{1+T}{2}(L_+^2-\sigma L_+)g
+ +\tfrac{1-T}{2}(L_-^2-\sigma L_-)g-bGg_\#.
+\end{equation}
+Here \(U,V\ge 0\) and \(|g|\le g_\#\). The expression is even in \(X\), so restrict to \(x\ge0\).
+
+For the sign test the domain expands without bound in \((U,V)\) as \(b\) tends to zero. Table~\ref{boxes} changes variables so that each test is polynomial on a bounded box. In every row \(b\in[0,b_0]\). In the first row \(x\in[1-160b_0,1]\) follows from \(x^2=1-b(U+V)\). Here \(2ca^2x>42\), so \(1-T\le2e^{-2ca^2x}<10^{-12}\). Test at \(T=1-10^{-12}\) and \(T=1\). In the other rows use \(x\in[0,1]\) and \(T\in\{0,1\}\). Affineness in \(T\) covers the intermediate values. In the third row \(V\ge140\), so \(1/\sqrt V\le17/200\). In the fourth row \(U/V\le1/7\). The respective rescalings have positive factors at every finite physical point where they are used.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}p{0.29\linewidth}@{}}
+\toprule
+Region, with \(S=U+V\) & Substitution and ranges & Tested polynomial\\
+\midrule
+\(S\le160\) & \(U=160r,\ V=160(1-r)s\), \(r,s\in[0,1]\) & \(R\)\\[2pt]
+\(S\ge160,\ U/S\ge1/8\) & \(U=f/e,\ V=(1-f)/e\), \(f\in[1/8,1],\ e\in[0,1/160]\) & \(e^6R\)\\[2pt]
+\(S\ge160,\ U/S\le1/8,\ U/\sqrt V\le16\) & \(U=s/t,\ V=t^{-2}\), \(s\in[0,16],\ t\in[0,17/200]\) & \(t^{10}R\)\\[2pt]
+\(S\ge160,\ U/S\le1/8,\ U/\sqrt V\ge16\) & \(U=w^{-2}/r,\ V=w^{-2}/r^2\), \(w\in[0,1/16],\ r\in[0,1/7]\) & \(R/(U^2V^4)\)\\
+\bottomrule
+\end{tabular}
+\caption{The four polynomial tests for the ellipse witness. Each transformed expression has a polynomial extension to the closed box.}
+\label{boxes}
+\end{table}
+
+For a polynomial on a unit box, its tensor Bernstein coefficients bound its range by their minimum and maximum. In one variable, the coefficient with index \(i\) for \((p+qz)^j\) in degree \(d\ge j\) is
+\[
+ \sum_{m=0}^{\min(i,j)}\binom{j}{m}p^{j-m}q^m
+             \frac{\binom{i}{m}}{\binom{d}{m}}.
+\]
+The ancillary check differentiates the rational polynomial, makes the substitutions in Table~\ref{boxes}, and converts to these coefficients using interval arithmetic. Midpoint subdivision checks 207 boxes per endpoint in the first row. Each of the other three initial boxes suffices at each endpoint. Lower bounds for the four tested quantities are respectively \(2.21\cdot10^{-4}\), \(2.77\cdot10^{-8}\), \(1.59\cdot10^{-6}\) and \(8.71\cdot10^{-7}\). Equation \eqref{polybnd} and Lemma~\ref{orthogonal} prove the sign claim. At fixed \(a\) the expression on the left of \eqref{polybnd} varies continuously in \(\tau\) on the compact closed ellipse, including its dependence on the first eigenvalue by the variational principle. Its strict positivity persists on an open interval. This proves Theorem~\ref{ellipse}.
+
+\paragraph{Reproduction.}
+From the ancillary directory run \texttt{python -B replay.py} with NumPy, SciPy and python-flint installed. The runner checks the compact spectral and sign comparisons, the onset windows, the strip constants, the long-ellipse tests, Table~\ref{tab:tension} and the tensile-load witnesses of Section~\ref{sec:quadratic}. The trials are generated numerically. The proof inequalities use rational moments and outward-rounded ball arithmetic. Figure~\ref{fig:profiles} gives illustrative profiles.
+
+\appendix
+\section{Weighted regularity constant}\label{app:bound}
+
+Let \(U(X,Y)=e(X/a,Y)\) and \(F=\Delta^2U\). Use Euclidean area norms until the final conversion. Let \(V\) solve \(\Delta V=F\) with Dirichlet data zero, and write \(w_0=\Delta U=V-PV\), where \(P\) is the harmonic Bergman projection. The representation follows by integration by parts, since \(\Delta U\) is orthogonal to harmonic functions. Vertical Poincar\'e and the convex Dirichlet Hessian inequality give \(\|V\|,\|w_0\|\le 4\|F\|/\pi^2\), \(\|\nabla V\|\le2\|F\|/\pi\), \(\|D^2V\|\le\|F\|\).
+
+For \(a>1\), put \(c=\sqrt{a^2-1}\) and choose \(b>0\) with \(c\sinh b=1\). Set \(R=e^b\). In elliptic coordinates \(X+iY=c\cosh(t+i\theta)\), \(0\le t\le b\), the holomorphic polynomials \(S_n=U_n((X+iY)/c)\), with \(U_n\) the second-kind Chebyshev polynomial, satisfy \(\sinh(t+i\theta)S_n=\sinh((n+1)(t+i\theta))\). Angular integration gives the squared norms \(W_n=\pi c^2\sinh(2(n+1)b)/(2(n+1))\). The real parts are orthogonal with squared norm \(W_n/2+\pi a/2\) for \(n\ge1\), by the Chebyshev product formula. They span the even-in-\(Y\) harmonic functions by analytic polynomial approximation on smaller concentric ellipses.
+
+The coordinate Jacobian is \(J=c^2|\sinh(t+i\theta)|^2\le a^2\). Let \(b_j\) be the \(L^2(0,b)\) norm of the \(j\)-th cosine coefficient of \(JF\), using cosine functions normalized in \(L^2(0,2\pi)\). Then \(\sum_{j\ge1}b_j^2\le a^2\|F\|^2\). Multiplying \(\Re S_n\) by \(J\) gives
+\[
+ \frac{c^2}{2}\big(\cosh((n+2)t)\cos(n\theta)
+                     -\cosh(nt)\cos((n+2)\theta)\big).
+\]
+When computing \(\langle V,\Re S_n\rangle\), move the inverse Dirichlet Laplacian in elliptic coordinates onto these two modes. The first gives the factor
+\[
+ p_n(t)=\frac{\cosh((n+2)t)-\cosh((n+2)b)\cosh(nt)/\cosh(nb)}{4(n+1)}
+\]
+with Neumann data at \(0\) by symmetry and Dirichlet data at \(b\). The second gives the same factor multiplied by \(\cosh(nb)/\cosh((n+2)b)\). Hyperbolic addition bounds \(|p_n|\) by the sum of \(R^{n+2}(b-t)e^{-n(b-t)}/[4(n+1)]\) and \(bR^2e^{-nt}/[2(n+1)]\). Their summed \(L^2\) norm is at most \(R^{n+2}/[(n+1)\sqrt{n(n+1)(n+2)}]\) for \(n\ge2\), using \(nb e^{-nb}\le 1/e\). Also \(1-R^{-4(n+1)}\ge6/(a+6)\). Consequently the coefficient of \(\Re S_n\) in \(PV\) has modulus at most
+\[
+ \frac{2(a+6)R^{-n}(b_n+b_{n+2})}{3\sqrt{\pi n(n+1)(n+2)}} .
+\]
+The identity \(U_n'=2\sum_{j<n,\ n-j\ {\rm odd}}(j+1)U_j\) follows by differentiating the Chebyshev recurrence. Differentiating once more gives the coefficient \((j+1)((n+1)^2-(j+1)^2)\) for \(U_j\) with \(n-j>0\) even. Bound \(W_j^{1/2}\) by \(\sqrt\pi c R^{j+1}/(2\sqrt{j+1})\). The geometric kernels for the resulting first and second derivative convolutions have sums \(\sum_{l\ge0}R^{-2l}=(a+1)/2\) and \(\sum_{l\ge1}2lR^{1-2l}=c(a+1)/2\). In the first derivative, use \(\sqrt{j+1}/\sqrt{n(n+1)(n+2)}\le1/3\) for \(n\ge2\). In the second, the additional \(n+j+2\) factor is bounded by \(2(n+1)\), canceling the denominator bound \(1/(n+1)\). Young's convolution inequality and the factor \(\sqrt2\) between the real Hessian norm and the holomorphic second derivative norm now give
+\[
+ M_1=\frac2\pi+\frac8{\pi^2a}+\frac29a(a+1)(a+6),\qquad
+ M_2=1+\frac{2\sqrt2}{3}a(a+1)(a+6)
+\]
+as bounds on \(\|\nabla w_0\|/\|F\|\), \(\|D^2w_0\|/\|F\|\). The degree-one term uses the bound \(2\|V\|/a\) for its first derivative and has zero second derivative.
+
+The convex Dirichlet Hessian estimate applied to the two derivatives of \(U\) also bounds \(\|D^3U\|\) by \(M_1\|F\|\). Write \(Q=1-X^2/a^2-Y^2\). To control \(U_{XXYY}\) outside \(X^2/a^2+Y^2<1/4\), use \(T=a^2Y\partial_X-X\partial_Y\), which is tangent to the ellipse. The Dirichlet Hessian estimate on \(TU_X\) gives
+\[
+ \|D^2(TU_X)\|\le
+ (a^2M_2+2(a^2-1)M_1/\sqrt3)\|F\|.
+\]
+Substitute \(U_{XYYY}=(w_0)_{XY}-U_{XXXY}\) in \((TU_X)_{YY}\). Then subtract \(a^2U_{XXX}-U_{XYY}\) from \((TU_X)_{XY}\) and \(2a^2U_{XXY}-X(w_0)_{XY}\) from \((TU_X)_{YY}\). The resulting pair is a scaled orthogonal matrix acting on \((U_{XXXY},U_{XXYY})\), with scale \(\sqrt{a^4Y^2+X^2}\ge a/2\). This gives the exterior bound \(M_3\|F\|\), with
+\[
+ M_3=\frac2a\left(a^2 M_2+\frac{2(a^2-1)M_1}{\sqrt3}
+                +(a^2+1)M_1+\frac{2a^2M_1}{\sqrt3}+aM_2\right).
+\]
+
+In the interior use the cutoff \(\chi=Q^2\ge9/16\). The zero extension of \(\chi U\) is in \(H^4\), so Plancherel gives \(\|\partial_{XXYY}(\chi U)\|\le\|\Delta^2(\chi U)\|/\sqrt6\). Differentiation gives the bounds
+\[
+ |\nabla\chi|\le2,\quad |\Delta\chi|\le8,\quad |D^2\chi|\le13,\quad
+ |\nabla\Delta\chi|\le32,\quad |\Delta^2\chi|\le64 .
+\]
+Apply the product rule using \(\|D^k U\|\le\|F\|\) for \(k\le2\) to bound \(\|\Delta^2(\chi U)\|\). In the expansion of the mixed derivative, the terms besides \(\chi U_{XXYY}\) sum in norm to at most \((8M_1+118)\|F\|\). This gives the interior bound \(M_4\|F\|\) with
+\[
+ M_4=\frac{16}{9}\left(\frac{1+8M_1+16+52+128+64}{\sqrt6}+8M_1+118\right).
+\]
+In pulled-back coordinates \(\Delta^2 e\) equals the pullback of \(a^4(w_0)_{XX}+(w_0)_{YY}-(a^2-1)^2U_{XXYY}\). The unit-disk Green function of Boggio \cite{boggio} satisfies
+\[
+ \sup_{z\in\D}\|G(z,\cdot)/(1-|z|^2)^2\|_{L^2(\D)}\le\frac{\sqrt5}{8\sqrt\pi}.
+\]
+For instance, use the substitution \(\zeta=(z+w)/(1+\overline z w)\) in the kernel norm. Its numerator contains \(|w|^2\log|w|^2+1-|w|^2\le(1-|w|^2)^2\). The angular mean of \(|1+\overline z w|^{-8}\) is \((1+9t+9t^2+t^3)/(1-t)^7\), \(t=|zw|^2\). Bounding the numerator of this mean by 20 gives the estimate by radial integration. The factor \(\sqrt\pi\) converting to normalized disk measure gives
+\[
+ C(a)=\frac{\sqrt5}{8}
+       \left(\sqrt{a^8+1}\, M_2+(a^2-1)^2\sqrt{M_3^2+M_4^2}\right).
+\]
+The formula is increasing on \(a\ge1\) and its value at \(a=1\) exceeds the disk kernel bound. This proves Lemma~\ref{lem:regularity}.
+
+\section{Simplicity on long vibrating ellipses}\label{app:long}
+
+Let \(\phi\) be the first even unit clamped beam mode on \((-1,1)\), of energy \(K=\kappa_1^4\), and let \(K_2=\kappa_2^4\) be the second even energy. Set \(n=\|\phi'\|\), \(g=\phi'/n\), \(c_0=2n^2\), \(S=\tfrac12+y\partial_y\), \(\alpha^2=(K-n^4)/n^4\) and \(q_g=\|Sg\|\). For \(a\ge a_0=17/4\), use an upper trial \(f(X/L)h^{-1/2}\phi(Y/h)\), where \(h^2=1-X^2/a^2\), \(L=\ell\sqrt a\), \(\ell=3/2\), and \(f(s)=(1-s^2)^4\) on \([-1,1]\), extended by zero. The upper bound is \(\Gamma=K+C_1/a+C_2/a^2\).
+
+Here are the constants used in the check. Normalize integrals of the horizontal profile by \(\int f^2\) and denote those integrals by angle brackets. Put \(t_0=\ell^2/a_0\), \(d=1-t_0\), \(A_1=\|S\phi\|\), \(A_2=\|S^2\phi\|\), and \(B_1=\|\phi'+S\phi'\|\). Then
+\begin{align*}
+ C_1 &=2K\ell^2\langle s^2 f^2\rangle+c_0\ell^{-2}\langle f'^2\rangle,\\
+ C_{2,Y} &= K\ell^4\sum_{j\ge0}(j+3)t_0^j\langle s^{4+2j}f^2\rangle,\\
+ C_{2,XY} &=c_0\sum_{j\ge0}t_0^j\langle s^{2+2j}f'^2\rangle
+ +(2B_1^2\ell^2/a_0)\sum_{j\ge0}\binom{j+2}{2}t_0^j\langle s^{2+2j}f^2\rangle,\\
+ C_{2,X} &= \ell^{-4}\langle f''^2\rangle+
+ \frac{2A_1^2t_0\sqrt{\langle f''^2\rangle}}{\ell^2a_0d^2}
+ +\frac{A_1^2}{a_0^2}\left(\frac{4\langle s^2 f'^2\rangle}{d^2}
+                                 +\frac{(1+t_0)^2}{d^4}\right)
+ +\frac{A_2^2t_0^2}{a_0^2d^4}.
+\end{align*}
+The sum of the three \(C_2\) terms bounds the vertical, mixed and horizontal contributions of order \(a^{-2}\). To obtain the first two contributions, expand \(h^{-4}\) and \(h^{-2}\) and use \(sf'f\le0\) in the mixed square. In the horizontal square, the beam factors are \(\phi,S\phi,S^2\phi\) with coefficients \(f''/L^2,\ -2f'(h'/h)/L-f(h'/h)',\ f(h'/h)^2\). Integration by parts makes the middle factor orthogonal to the other two, and the two terms in its coefficient have opposite signs. Bound the remaining cross term using \(\langle\phi,S^2\phi\rangle=-A_1^2\) and Cauchy--Schwarz.
+
+For the lower bound on the even-in-\(Y\) space write the vertical slice as \(u=f_0(X)h^{-1/2}\phi(Y/h)+v\), with \(v\) orthogonal to the first beam. Set \(F_0(X)=\langle u_Y,h^{-1/2}g(Y/h)\rangle/n\) on \(|X|\le\theta a\) with \(\theta=7/20\). Integration by parts gives \(f_0=hF_0+e_0\), \(|e_0|\le\alpha\|v\|\). In \(F_0'\) the derivative of the scaled \(g\) contributes only through \(v_Y\), since \(\langle g,Sg\rangle=0\). Its magnitude is bounded by \(|h'|q_g\|v_Y\|/(h n)\le |h'|q_g\|v_{YY}\|/(\kappa_2 n)\). Using the weaker bound with an extra factor \(1/h\) gives \(|h'|/h\le\theta/(a h_0^2)\) on the central interval. With \(\varepsilon=1/50\) and \(h_0^2=1-\theta^2\), put
+\[
+ \delta=\frac{2(1-\varepsilon)\theta^2q_g^2}{\varepsilon a_0^2 h_0^4\kappa_2^2},
+ \quad
+ \rho_-=1-\frac{\alpha^2(\Gamma-K)}{(1-\delta)K_2-\Gamma},
+ \quad
+ \rho_+=1+\frac{\alpha^2K}{(1-\delta)K_2}.
+\]
+Young's inequality on \(2\|u_{XY}\|^2\) leaves \(c_0(1-\varepsilon)|F_0'|^2\) and subtracts \(\delta\|v_{YY}\|^2\). The constants satisfy \((1-\delta)K_2>\Gamma\ge K\). Completing the square with the vertical energy minus \(\Gamma\|u\|^2\) gives the potential
+\[
+ \frac{h^2(K/h^4-\Gamma)}
+      {1+\alpha^2(K/h^4-\Gamma)/((1-\delta)K_2/h^4-\Gamma)}
+ \ \ge\ -D_0+B_0X^2/a^2 ,
+\]
+where \(D_0=(\Gamma-K)/\rho_-\) and \(B_0=(\Gamma+K)/\rho_+\). The denominator lies between \(\rho_-\) and \(\rho_+\); bound the negative and positive terms of the numerator separately. Beyond \(|X|=\theta a\) the vertical energy exceeds \(\Gamma\). Set \(X_z=a\sqrt{D_0/B_0}<\theta a\). One-sided Wirtinger on \([0,X_z]\) applies with \(F_0(0)=0\) in \(\OddEven\), and with the single imposed constraint \(F_0(X_z)=0\) in \(\EE\). The projected form is nonnegative if
+\[
+ aD_0<(\pi/2)\sqrt{c_0(1-\varepsilon)B_0}.
+\]
+The verified bounds are \(aD_0<29.088873<29.206095<(\pi/2)\sqrt{c_0(1-\varepsilon)B_0}\) for the entire range, using \(a_0\) to bound the decreasing errors. Retain the positive term \(\|u_{XX}\|^2\) to get strict positivity for every nonzero test on those subspaces. Min--max gives \(\Gamma_1^{\OddEven}>\Gamma\) and \(\Gamma_2^{\EE}>\Gamma\), proving simplicity. For \(a>13/2\), the compact sign check uses the slightly smaller shift \(31.285+20.688680/a+33.166466/a^2\). The rounding error in \(C_1,C_2\) is smaller than the slack in \(K>31.2852\).
+
+\paragraph{Disclosure.}
+Generative artificial intelligence was used in the development, implementation, and
+prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\bibitem{acampora} P. Acampora, E. Cristoforoni, C. Nitsch and C. Trombetti,
+On the buckling eigenvalue of unbounded cylinders,
+\href{https://arxiv.org/abs/2607.15981}{arXiv:2607.15981}, 2026.
+\bibitem{boggio} T. Boggio, Sulle funzioni di Green d'ordine \(m\),
+\emph{Rend. Circ. Mat. Palermo} \textbf{20} (1905), 97--135.
+\doi{10.1007/BF03014033}
+\bibitem{eichmann} S. Eichmann and R. M. Sch\"atzle,
+Positivity for the clamped plate equation under high tension,
+\emph{Ann. Mat. Pura Appl.} \textbf{201} (2022), 2001--2020.
+\doi{10.1007/s10231-022-01188-9}
+\bibitem{garabedian} P. R. Garabedian,
+A partial differential equation arising in conformal mapping,
+\emph{Pacific J. Math.} \textbf{1} (1951), 485--524.
+\doi{10.2140/pjm.1951.1.485}
+\bibitem{grunau} H.-C. Grunau,
+Positivity, change of sign and buckling eigenvalues in a one-dimensional fourth order model problem,
+\emph{Adv. Differential Equations} \textbf{7} (2002), 177--196.
+\href{https://math.ovgu.de/math_media/Medien/Institute/IAN/Grunau/Papers/buckleevp.pdf}{Author's copy}
+\bibitem{sweers} G. Sweers,
+\href{https://ejde.math.txstate.edu/conf-proc/06/s3/sweers.pdf}{When is the first eigenfunction for the clamped plate equation of fixed sign?},
+\emph{Electron. J. Differ. Equ. Conf.} \textbf{6} (2001), 285--296.
+\bibitem{wieners} C. Wieners,
+A numerical existence proof of nodal lines for the first eigenfunction of the plate equation,
+\emph{Arch. Math. (Basel)} \textbf{66} (1996), 420--427.
+\doi{10.1007/BF01781561}
+\end{thebibliography}
+
+\end{document}
